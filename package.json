@@ -1,0 +1,32 @@
+{
+  "name": "driver-compliance-automation",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n interface,backend \"vite --host 0.0.0.0\" \"tsx watch server/index.ts\"",
+    "dev:interface": "vite --host 0.0.0.0",
+    "dev:backend": "tsx watch server/index.ts",
+    "build": "tsc -b && vite build && tsc -p server/tsconfig.json",
+    "test:backend": "node dist-server/smoke-test.js",
+    "start:backend": "node dist-server/index.js",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@hono/node-server": "latest",
+    "@vitejs/plugin-react": "latest",
+    "hono": "latest",
+    "lucide-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "concurrently": "latest",
+    "tsx": "latest"
+  }
+}
